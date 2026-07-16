@@ -1,0 +1,126 @@
+SS12_HW02_Prompts_NguyenLeVu_N24DTCN094
+
+BÀI TẬP 02: Xây dựng tài liệu Đặc tả phần mềm (SRS) cho tính năng eKYC
+
+============================================================
+PROMPT 01 - TỔNG HỢP DỮ LIỆU TỪ BÀI 01 VÀ LẬP KHUNG SRS
+============================================================
+
+Bạn hãy đóng vai trò là Senior Business Analyst kiêm System Analyst có kinh nghiệm viết Software Requirements Specification (SRS) theo chuẩn IEEE cho hệ thống ngân hàng số và eKYC.
+
+Bối cảnh:
+Dựa trên kết quả phân tích nghiệp vụ ở Bài 01, ABC Bank đã chốt scope cho tính năng mở tài khoản trực tuyến bằng eKYC. Hệ thống cho phép khách hàng tải app, nhập thông tin cơ bản, chụp ảnh 2 mặt CCCD, thực hiện Liveness Check, đối chiếu khuôn mặt, kiểm tra rủi ro và tự động cấp số tài khoản nếu hồ sơ hợp lệ.
+
+Mục tiêu:
+Hãy tổng hợp thông tin phân tích nghiệp vụ thành tài liệu SRS chính thức để bàn giao cho đội Development và QA.
+
+Ràng buộc:
+Tài liệu SRS phải có cấu trúc bắt buộc:
+1. Introduction
+   - Purpose
+   - Scope
+   - Definitions, Acronyms
+2. Overall Description
+   - Product Perspective
+   - User Classes and Characteristics
+   - Constraints
+3. Specific Functional Requirements
+   - Đăng ký tài khoản
+   - Upload & Đọc CCCD (OCR)
+   - Xác thực khuôn mặt
+   - Kích hoạt tài khoản
+4. Non-Functional Requirements
+   - Security
+   - Performance
+   - Availability
+5. Visual Diagram
+   - Sinh mã Mermaid cho Use Case Diagram mô tả User và System.
+
+Yêu cầu đầu ra:
+- Viết bằng tiếng Việt.
+- Dùng định dạng Markdown rõ ràng.
+- Có bảng cho Functional Requirements và Non-Functional Requirements.
+- Nội dung đủ rõ để Developer và QA triển khai/test.
+- Không viết code backend.
+
+============================================================
+PROMPT 02 - VIẾT SPECIFIC FUNCTIONAL REQUIREMENTS CHI TIẾT
+============================================================
+
+Dựa trên SRS eKYC của ABC Bank, hãy viết phần Specific Functional Requirements chi tiết cho 4 module:
+1. Đăng ký tài khoản.
+2. Upload & Đọc CCCD bằng OCR.
+3. Xác thực khuôn mặt gồm Liveness Check và Face Matching.
+4. Kích hoạt tài khoản sau khi eKYC thành công.
+
+Mỗi yêu cầu chức năng cần có:
+- Requirement ID.
+- Tên yêu cầu.
+- Mô tả.
+- Actor.
+- Input.
+- Processing.
+- Output.
+- Exception/Edge Cases.
+- Priority.
+
+Yêu cầu:
+- Đặt mã FR theo format EKYC-FR-xx.
+- Viết bằng tiếng Việt.
+- Không viết chung chung.
+- Mỗi requirement phải có thể chuyển thành test case.
+
+============================================================
+PROMPT 03 - VIẾT NON-FUNCTIONAL REQUIREMENTS
+============================================================
+
+Bạn hãy đóng vai Solution Architect cho dự án eKYC của ABC Bank. Hãy viết phần Non-Functional Requirements cho SRS.
+
+Bắt buộc bao gồm:
+1. Security:
+   - Bảo mật dữ liệu cá nhân.
+   - Mã hóa ảnh CCCD, selfie, dữ liệu sinh trắc học.
+   - Không log dữ liệu nhạy cảm.
+   - Phân quyền truy cập dữ liệu eKYC.
+2. Performance:
+   - Thời gian phản hồi API.
+   - Thời gian xử lý OCR.
+   - Thời gian xử lý Liveness/Face Matching.
+   - Thời gian hoàn tất toàn bộ luồng eKYC.
+3. Availability:
+   - Độ sẵn sàng hệ thống.
+   - Khả năng retry khi provider OCR/Liveness timeout.
+   - Cơ chế degraded mode nếu dịch vụ bên thứ ba lỗi.
+
+Mỗi NFR cần có:
+- NFR ID.
+- Nhóm NFR.
+- Mô tả yêu cầu.
+- Chỉ tiêu đo lường cụ thể.
+- Điều kiện áp dụng.
+- Cách kiểm chứng.
+- Priority.
+
+============================================================
+PROMPT 04 - SINH MERMAID USE CASE DIAGRAM
+============================================================
+
+Dựa trên tài liệu SRS eKYC của ABC Bank, hãy sinh mã Mermaid để biểu diễn Use Case Diagram cho luồng mở tài khoản trực tuyến.
+
+Yêu cầu:
+- Có actor Customer.
+- Có actor Admin/Ops.
+- Có các external systems: OCR Service, Liveness Service, Face Matching Service, Core Banking, Risk System, Notification Service.
+- Có các use case chính:
+  1. Enter basic information.
+  2. Upload front/back ID card.
+  3. Extract ID data by OCR.
+  4. Perform liveness check.
+  5. Match face with ID photo.
+  6. Check duplicate and blacklist.
+  7. Auto approve eKYC.
+  8. Create bank account.
+  9. Notify result.
+  10. View audit trail.
+- Xuất mã Mermaid trong code block.
+- Sơ đồ phải dễ render thành ảnh để đưa vào tài liệu SRS.
